@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Qartta Embed Test — Website externo</title>
+</head>
+<body style="font-family: Arial, sans-serif; max-width: 900px; margin: 0 auto; padding: 20px;">
+
+  <h1>Website de prueba</h1>
+  <h2>Nuestros productos y servicios</h2>
+  <p>Este sitio simula el website HTTPS de un cliente que integra el catálogo de Qartta.</p>
+
+  <div data-qartta="vibecoderpr" data-theme="light"></div>
+
+  <script src="https://qartta.com/embed.js" defer></script>
+
+  <script>
+    // Depuración: log del estado del iframe del widget
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        const f = document.querySelector('[data-qartta] iframe');
+        console.log('[QarttaTest] iframe:', f ? f.src.slice(0, 60) : 'NO CREADO');
+        console.log('[QarttaTest] altura iframe:', f ? f.style.height : 'n/a');
+      }, 4000);
+    });
+  </script>
+</body>
+</html>
